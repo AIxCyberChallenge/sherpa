@@ -22,7 +22,7 @@ High-level flow
    populate the corresponding corpus directory with one or more meaningful
    seed inputs, using the harness source as context.
 7. Fuzzer execution - run every newly-built fuzzer, capture stdout/stderr and
-   detect any crash / OOM / timeout artefacts.
+   detect any crash / OOM / timeout artifacts.
 8. Crash handling - for the first crash found:
       • reproduce it with `infra/helper.py reproduce` and write
         `crash_reproduction.log` (commented with the exact command);

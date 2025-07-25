@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-"""Gather bug-report artefacts from a triage directory.
+"""Gather bug-report artifacts from a triage directory.
 
 Usage:
     ./gather_reports [<triage_dir>] [--output-dir <path>]
@@ -34,7 +34,7 @@ immediate children of *triage_dir* **and**, if they are not job directories,
 their own direct sub-directories.
 
 If category directories are detected the script replicates this structure
-under the output directory so that artefacts remain grouped::
+under the output directory so that artifacts remain grouped::
 
     triage/
         asan/
@@ -69,7 +69,7 @@ REQUIRED_FILES = {
 }
 
 # Optional proof-of-concept files that are copied alongside the required
-# markdown artefacts when present.  Only the **first** occurrence of each file
+# markdown artifacts when present.  Only the **first** occurrence of each file
 # name within a job directory is taken into account.
 
 OPTIONAL_POC_FILES = [
@@ -126,7 +126,7 @@ def find_required_files(root: Path) -> dict[str, Path] | None:
 
 
 def gather_reports(triage_dir: Path, output_dir: Path) -> None:
-    """Populate *output_dir* with consolidated bug-report artefacts."""
+    """Populate *output_dir* with consolidated bug-report artifacts."""
 
     if not triage_dir.is_dir():
         sys.exit(f"Error: '{triage_dir}' is not a directory")
@@ -134,7 +134,7 @@ def gather_reports(triage_dir: Path, output_dir: Path) -> None:
     output_dir.mkdir(exist_ok=True)
 
     def _process_job_dir(job_dir: Path, *, category: str | None = None) -> bool:
-        """Copy artefacts from *job_dir* to *output_dir*.
+        """Copy artifacts from *job_dir* to *output_dir*.
 
         Returns True if the directory was handled successfully, False
         otherwise (e.g. not a job dir or missing files).
@@ -147,8 +147,8 @@ def gather_reports(triage_dir: Path, output_dir: Path) -> None:
         if uuid is None:
             return False  # not a job directory
 
-        artefacts = find_required_files(job_dir)
-        if artefacts is None:
+        artifacts = find_required_files(job_dir)
+        if artifacts is None:
             return False  # incomplete job – skip
 
         # Preserve categories in the output directory if requested.
@@ -164,7 +164,7 @@ def gather_reports(triage_dir: Path, output_dir: Path) -> None:
         dest.mkdir(parents=True)
 
 
-        for name, src in artefacts.items():
+        for name, src in artifacts.items():
             shutil.copy2(src, dest / name)
 
         # Copy optional PoC files if they exist.

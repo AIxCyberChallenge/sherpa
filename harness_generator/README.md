@@ -19,7 +19,7 @@ harness-generator/
     ├── sort_jobs.py           # classify jobs → ./sorted/[buckets]
     ├── summarize.py           # Markdown summary of findings (no LLM usage)
     ├── generate_reports.py    # create disclosure-style bug_report.md
-    └── gather_reports.py      # collect final artefacts into one folder
+    └── gather_reports.py      # collect final artifacts into one folder
 └── yamls/                     # sample target lists consumed by batch_generate.py
 ```
 
@@ -56,7 +56,7 @@ main process is interrupted.
 6. **Seed corpus** – before each *new* fuzzer is executed, Codex populates a
    seed corpus directory with meaningful inputs.
 7. **Fuzzer execution** – every new fuzzer is run; crash / OOM / timeout
-   artefacts are detected and logged.
+   artifacts are detected and logged.
 8. **Crash analysis** – the first crash is reproduced; the harness source,
    reproducer log and hexdump are combined into *crash_info.md*.
    Codex then writes *crash_analysis.md* explaining root cause, impact and
@@ -116,7 +116,7 @@ python scripts/sort_jobs.py
 # 2. Generate bug_report.md for each real crash
 python scripts/generate_reports.py --input ./sorted/crashes
 
-# 3. Collect artefacts for disclosure upload
+# 3. Collect artifacts for disclosure upload
 python scripts/gather_reports.py --input ./sorted/crashes --output ./sorted/reports
 
 # 4. Produce a human-readable summary
@@ -153,11 +153,39 @@ python scripts/summarize.py --input ./sorted/crashes > triage_summary.md
    OSS-Fuzz’s `infra/helper.py` build process.
 
 
-* Python ≥ 3.9 (GitPython, python-dotenv)
-* Docker + OSS-Fuzz build prerequisites
+### Python environment
+
+1. Create & activate a virtual environment (recommended):
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+2. Install the required Python packages:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+   The toolkit depends on only three third-party libraries – *GitPython*,
+   *PyYAML* and *python-dotenv*. They are listed in **requirements.txt** so
+   the above command resolves everything in one go.
+
+   **Note:** The codebase uses modern type-hinting features introduced in
+   Python 3.9 – please make sure you run it on Python ≥ 3.9.
+
+3. Ensure the **git** command-line tool itself is present.  Several modules
+   shell out to `git` for repository operations; missing it will result in
+   runtime errors such as `FileNotFoundError: [Errno 2] No such file or directory: 'git'`.
+
+Other prerequisites
+-------------------
+
+* Docker + OSS-Fuzz build dependencies
 * Codex CLI in `$PATH` (or specify via `--codex-cli`)
 * OpenAI-compatible API key (environment variable **OPENAI_API_KEY** or a
-  path passed to `--ai-key-path`)
+  path passed with `--ai-key-path`)
 
 ---
 
