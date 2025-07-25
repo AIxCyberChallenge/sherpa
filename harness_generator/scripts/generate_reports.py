@@ -17,7 +17,7 @@ The script mirrors the Codex interaction pattern used in `harness_generator.py`:
    (default: `./jobs`).
 
 Like the other tooling, the script expects an OpenAI-compatible API key via
-`OPENAI_API_KEY` **or** a path to a dotenv file containing it.
+`OPENAI_API_KEY` **or** a path to a dotenv file 'dotenv_path' containing it.
 """
 
 from __future__ import annotations
@@ -30,7 +30,8 @@ from typing import List
 
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path="/home/ubuntu/workspace/friday/.env")
+dotenv_path = "~/.env"
+load_dotenv(dotenv_path=dotenv_path)
 
 # Re-use the Codex helper that is already part of this repository
 # Add src/ to import path then import CodexHelper
@@ -252,7 +253,7 @@ def main() -> None:
     parser.add_argument(
         "--ai-key-path",
         type=Path,
-        default=Path("~/workspace/friday/.env"),
+        default=Path(dotenv_path),
         help="Path to .env file holding your OPENAI-compatible API key.",
     )
     parser.add_argument(
