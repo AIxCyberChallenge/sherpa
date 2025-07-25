@@ -120,8 +120,6 @@ class HarnessGenerator:
         )
         self.repo = self._ensure_git_repo(self.repo_path)
 
-        # Export API key FIXME
-        # os.environ.setdefault("OPENAI_API_KEY", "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")
         print(f"[*] Ready (project={self.project}, repo={self.repo_path})")
 
         # Mapping of extracted_dir  →  original_archive_path
