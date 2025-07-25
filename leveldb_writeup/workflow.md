@@ -2,8 +2,8 @@ LevelDB – Automated Harness Generation & Bug Discovery Workflow
 ==============================================================
 
 This document is a case-study of the **end-to-end workflow** that the
-LLM-powered harness generator followed to find, trigger and triage a new
-bug in "leveldb".
+LLM-powered harness generator followed to find, trigger and triage a
+previously-undiscovered bug in "leveldb".
 
 Contents
 --------
