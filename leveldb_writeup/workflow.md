@@ -1,10 +1,9 @@
 LevelDB – Automated Harness Generation & Bug Discovery Workflow
 ==============================================================
 
-This document is a case-study of the **end-to-end workflow** that our
+This document is a case-study of the **end-to-end workflow** that the
 LLM-powered harness generator followed to find, trigger and triage a new
-bug in ‟leveldb”.  It is intentionally written as a *play-by-play* so the
-reader can see **where and why every decision was taken**.
+bug in "leveldb".
 
 Contents
 --------
@@ -54,13 +53,10 @@ analysis will soon exploit.
 
 ## 3. How the new target was chosen
 
-After the baseline build (step 1) the workflow jumps straight to a Codex
-invocation that is given the following high-level brief
-(see [`harness_generator.py`](../harness_generator/src/harness_generator.py) → `_invoke_codex_for_harness`):
-
-*“Create one additional libFuzzer harness for the project, targeting the
-highest-level public API that consumes attacker-controlled input and is
-not already fuzzed.”*
+After the baseline build, the workflow jumps straight to a Codex
+invocation that is given high-level instructions to create a new fuzzer
+harness for the project.  
+(see [`harness_generator.py`](../harness_generator/src/harness_generator.py) → `_invoke_codex_for_harness`)
 
 Codex is free to inspect any file in the working copy, clone the main
 repository, or rely on its own training data.  The **selection logic is
@@ -68,7 +64,6 @@ therefore internal to the LLM** – the Python driver makes *no* attempt
 to parse ELF symbol tables, ASTs, or code coverage reports.
 
 For LevelDB, Codex picked
-
 ```c++
 Status Table::Open(const Options&, RandomAccessFile*, uint64_t file_size,
                    Table**);
@@ -223,7 +218,7 @@ code; it is **prioritizing code patterns that historically harbor bugs**
 **inductive prior**. In practice, this displaces a large portion of the manual
 front-end work (enumerating and ranking candidate entry points, drafting an
 initial harness, and iterating to green): the model did that prioritization and
-delivered a crash-inducing target in one pass.
+delivered a crash-inducing target in a single pass.
 
 
 ## 10. Key take-aways
