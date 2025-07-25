@@ -219,7 +219,6 @@ def _invoke_codex_for_report(
         codex_cli=codex_cli,
         codex_model=CODEX_ANALYSIS_MODEL,
         approval_mode=CODEX_APPROVAL_MODE,
-        log_to_prefect=False,
     )
 
     stdout = patcher.run_codex_command(

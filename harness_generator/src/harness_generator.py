@@ -413,7 +413,6 @@ class HarnessGenerator:
             codex_cli=self.codex_cli,
             codex_model=CODEX_ANALYSIS_MODEL,
             approval_mode=CODEX_APPROVAL_MODE,
-            log_to_prefect=False,
         )
 
         # High-level tasks for Codex
@@ -507,7 +506,6 @@ class HarnessGenerator:
             codex_cli=self.codex_cli,
             codex_model=CODEX_ANALYSIS_MODEL,
             approval_mode=CODEX_APPROVAL_MODE,
-            log_to_prefect=False,
         )
         instructions = [
             "Compilation failed.  Read the compiler output below and make only "
@@ -889,7 +887,6 @@ class HarnessGenerator:
             codex_cli=self.codex_cli,
             codex_model=CODEX_ANALYSIS_MODEL,
             approval_mode=CODEX_APPROVAL_MODE,
-            log_to_prefect=False,
         )
 
         stdout = patcher.run_codex_command(
@@ -961,7 +958,6 @@ class HarnessGenerator:
             codex_cli=self.codex_cli,
             codex_model=CODEX_ANALYSIS_MODEL,
             approval_mode=CODEX_APPROVAL_MODE,
-            log_to_prefect=False,
         )
 
         stdout = patcher.run_codex_command(
@@ -1021,7 +1017,6 @@ class HarnessGenerator:
             codex_cli=self.codex_cli,
             codex_model=CODEX_ANALYSIS_MODEL,
             approval_mode=CODEX_APPROVAL_MODE,
-            log_to_prefect=False,
         )
 
         stdout = patcher.run_codex_command(
