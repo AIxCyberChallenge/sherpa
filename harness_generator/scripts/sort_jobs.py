@@ -9,10 +9,6 @@ Classify and move harness-run job directories into three buckets:
     • false_positives  - crash_analysis.md contains the marker *"HARNESS ERROR"*.
     • no_crashes       - build/out/** contains no crash, oom or timeout files.
 
-The script replaces the previous trio of helper utilities
-(*sort_crashes.py*, *sort_false_positives.py*, *sort_non_crashing.py*) with a
-single, more ergonomic command.
-
 Usage examples
 ──────────────
     # Use defaults (./jobs  →  ./sorted)
