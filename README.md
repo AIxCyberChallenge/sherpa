@@ -163,7 +163,11 @@ From these crashes, human engineers performed triage and validation to produce a
   <br><sub>Figure: Validated bugs by category (n=18).</sub>
 </p>
 
-> **📋 Responsible Disclosure Note**: We provide a detailed [LevelDB case study](leveldb_writeup/workflow.md) as a complete example of AHEM's methodology. The remaining 17 validated bugs are currently undergoing responsible disclosure with their respective maintainers. Full technical details and attribution to AHEM will be published upon completion of the disclosure process, ensuring maintainers have adequate time to develop and deploy patches.
+> 
+---
+**📋 Responsible Disclosure Note**
+ 
+We provide a detailed [LevelDB case study](leveldb_writeup/workflow.md) as a complete example of AHEM's methodology. The remaining 17 validated bugs are currently undergoing responsible disclosure with their respective maintainers. Full technical details and attribution to AHEM will be published upon completion of the disclosure process, ensuring maintainers have adequate time to develop and deploy patches.
 
 ---
 
