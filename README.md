@@ -51,7 +51,7 @@
 </tr>
 </table>
 
-* �🧪 **27 crash‑inducing inputs auto‑produced** across multiple OSS‑Fuzz projects
+* 🧪 **27 crash‑inducing inputs auto‑produced** across multiple OSS‑Fuzz projects
 * ✅ **18 validated bugs** after human triage (**\~67%** of auto‑produced crashes)
 * 🧹 **100+ false positives crashes auto‑filtered** by our LLM crash‑analysis agent
 * 🧵 **New high‑value harnesses**: focus on top‑level parsers and public APIs that consume untrusted data
