@@ -76,24 +76,31 @@ python batch_generate.py --project leveldb --max-harnesses 5
 ```mermaid
 flowchart TD
     A[📦 OSS-Fuzz Project] --> B{🔍 Coverage Analysis}
-    B --> C[🎯 Identify Unfuzzed<br/>Entry Points]
-    C --> D[🤖 LLM Harness<br/>Generation]
+    B --> C[🎯 Identify Unfuzzed Entry Points]
     
-    D --> E[🔨 Build & Test<br/>Harness]
+    C --> D[🤖 LLM Harness Generation]
+    D --> E[🔨 Build & Test Harness]
     E --> F{✅ Build Success?}
-    F -->|No| G[🛠️ Auto-Fix<br/>Build Issues]
+    F -->|No| G[🛠️ Auto-Fix Build Issues]
     G --> E
-    F -->|Yes| H[🎲 Fuzzing<br/>Campaign]
     
+    F -->|Yes| H[🎲 Fuzzing Campaign]
     H --> I[💥 Crash Detection]
-    I --> J[🧠 LLM Crash<br/>Analysis]
+    I --> J[🧠 LLM Crash Analysis]
     J --> K{🔬 Valid Bug?}
-    K -->|No| L[❌ Filter False<br/>Positive]
-    K -->|Yes| M[📋 Generate<br/>Bug Report]
     
-    M --> N[✅ Validated Bug<br/>+ Artifacts]
+    K -->|No| L[❌ Filter False Positive]
+    K -->|Yes| M[📋 Generate Bug Report]
+    
+    M --> N[✅ Validated Bug + Artifacts]
     L --> O[📊 Metrics Update]
     N --> O
+    
+    %% Position nodes to use horizontal space better
+    B ~~~ D
+    E ~~~ H
+    J ~~~ M
+    L ~~~ N
     
     style A fill:#e1f5fe
     style D fill:#f3e5f5
@@ -166,7 +173,7 @@ From these crashes, human engineers performed triage and validation to produce a
 > 
 ---
 **📋 Responsible Disclosure Note**
- 
+
 We provide a detailed [LevelDB case study](leveldb_writeup/workflow.md) as a complete example of AHEM's methodology. The remaining 17 validated bugs are currently undergoing responsible disclosure with their respective maintainers. Full technical details and attribution to AHEM will be published upon completion of the disclosure process, ensuring maintainers have adequate time to develop and deploy patches.
 
 ---
