@@ -302,9 +302,7 @@ export OSS_FUZZ_PATH="/path/to/oss-fuzz"
 
 ### Project Configuration
 Projects are configured via YAML files in `harness_generator/yamls/`:
-- `c-projects.yaml` - C/C++ projects configuration
 - `leveldb.yaml` - LevelDB-specific settings
-- `chrome.yaml` - Chromium project settings
 
 ### Batch Processing
 ```bash
