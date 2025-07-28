@@ -186,9 +186,3 @@ Other prerequisites
 * Codex CLI in `$PATH` (or specify via `--codex-cli`)
 * OpenAI-compatible API key (environment variable **OPENAI_API_KEY** or a
   path passed with `--ai-key-path`)
-
----
-
-## 5. License
-
-TODO

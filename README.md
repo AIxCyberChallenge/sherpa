@@ -7,7 +7,7 @@ Kudu Dynamics uses AI to evaluate existing fuzz coverage in **OSS‑Fuzz** proje
 * 🧪 **27 crash‑inducing inputs auto‑produced** across multiple OSS‑Fuzz projects
 * ✅ **18 validated bugs** after human triage (**\~67%** of auto‑produced crashes)
 * 🧹 **100+ false positives crashes auto‑filtered** by our AI crash‑analysis agent
-* 🧵 **New high‑value harnesses**: focus on top‑level parsers and public/documented APIs that consume untrusted data
+* 🧵 **New high‑value harnesses**: focus on top‑level parsers and public APIs that consume untrusted data
 
 ---
 
@@ -43,6 +43,7 @@ From these crashes, human engineers performed triage and validation to produce a
 | Double-free                          | CWE-415 | 1          |
 | Uninitialized memory read            | CWE-908 | 1          |
 
+---
 <!-- Embedded chart (SVG with PNG fallback). Left-aligned -->
 <p>
   <picture>
@@ -56,7 +57,7 @@ From these crashes, human engineers performed triage and validation to produce a
 
 ## False Positives & Quality Control
 
-We encountered **\~100 raw false positives** (e.g., harness errors, misuse of library APIs, or practically unreachable conditions). These were **automatically triaged** by an AI crash‑analysis agent and **excluded** from the *Automatically Produced Crashes* table. The remaining items were then **manually triaged** to produce the *Validated Bugs* table above.
+We encountered **>100 raw false positives** (e.g., harness errors, misuse of library APIs, or practically unreachable conditions). These were **automatically triaged** by an AI crash‑analysis agent and **excluded** from the *Automatically Produced Crashes* table. The remaining items were then **manually triaged** to produce the *Validated Bugs* table above.
 
 **How we mitigate false positives (two layers):**
 
