@@ -1,6 +1,23 @@
 # AHEM — Automated Harness Expansion Methodology
 
-Kudu Dynamics uses AI to evaluate existing fuzz coverage in **OSS‑Fuzz** projects, and employs agentic AI to generate **new fuzz harnesses** that deliberately target **previously unfuzzed, attacker‑controlled entry points** (e.g., file/stream parsers). This pipeline produces new harnesses and corresponding **crash‑inducing inputs** that surface security‑relevant defects.
+<table>
+<tr>
+<td width="60%">
+
+Kudu Dynamics LLC uses AI to evaluate existing fuzz coverage in **OSS‑Fuzz** projects, and employs agentic AI to generate **new fuzz harnesses** that deliberately target **previously unfuzzed, attacker‑controlled entry points** (e.g., file/stream parsers). This pipeline produces new harnesses and corresponding **crash‑inducing inputs** that surface security‑relevant defects.
+
+</td>
+<td width="40%" align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo_white.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/logo_black.png">
+  <img src="assets/logo_white.png" alt="Kudu Logo" width="300">
+</picture>
+
+</td>
+</tr>
+</table>
 
 ## Impact at a Glance
 
