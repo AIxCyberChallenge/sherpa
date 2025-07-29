@@ -1,6 +1,8 @@
-# AHEM — Automated Harness Expansion Method
+# SHERPA — Security Harness Engineering for Robust Program Analysis
 
 <div align="center">
+
+<img src="assets/sherpa.jpg" alt="SHERPA - Security Harness Engineering for Robust Program Analysis" width="400">
 
 **Revolutionary LLM-powered fuzzing that targets attacker-controlled entry points**  
 *Finding real bugs by moving fuzzing up the stack to where attackers actually hit production systems*
@@ -34,7 +36,7 @@
 
 **The Problem:** Traditional fuzzing targets low-level APIs that attackers rarely reach directly. Real exploits happen at high-level parsers processing attacker-controlled files, packets, and streams.
 
-**AHEM's Solution:** An LLM pipeline that automatically identifies and generates fuzz harnesses for these high-value, attacker-controlled entry points in OSS-Fuzz projects—the exact functions that parse malicious PDFs, process network packets, and handle file uploads.
+**SHERPA's Solution:** An LLM pipeline that automatically identifies and generates fuzz harnesses for these high-value, attacker-controlled entry points in OSS-Fuzz projects—the exact functions that parse malicious PDFs, process network packets, and handle file uploads.
 
 **🚀 Key Innovation:** Moving fuzzing *up the stack* to where real attacks happen, with LLM agents that understand security impact and generate maintainer-ready artifacts.
 
@@ -60,8 +62,8 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/aixcc-restricted/ahem.git
-cd ahem
+git clone https://github.com/aixcc-restricted/sherpa.git
+cd sherpa
 
 # Install dependencies
 cd harness_generator
@@ -174,7 +176,7 @@ From these crashes, human engineers performed triage and validation to produce a
 ---
 **📋 Responsible Disclosure Note**
 
-We provide a detailed [LevelDB case study](leveldb_writeup/workflow.md) as a complete example of AHEM's methodology. The remaining 17 validated bugs are currently undergoing responsible disclosure with their respective maintainers. Full technical details and attribution to AHEM will be published upon completion of the disclosure process, ensuring maintainers have adequate time to develop and deploy patches.
+We provide a detailed [LevelDB case study](leveldb_writeup/workflow.md) as a complete example of SHERPA's methodology. The remaining 17 validated bugs are currently undergoing responsible disclosure with their respective maintainers. Full technical details and attribution to SHERPA will be published upon completion of the disclosure process, ensuring maintainers have adequate time to develop and deploy patches.
 
 ---
 
@@ -207,14 +209,14 @@ This two‑stage process yields a **high‑signal set** of auto‑produced crash
 
 ## 🚀 Why This Changes Everything
 
-**Traditional fuzzing finds bugs that attackers can't reach. AHEM finds bugs that attackers exploit.**
+**Traditional fuzzing finds bugs that attackers can't reach. SHERPA finds bugs that attackers exploit.**
 
 ### **The Fundamental Problem**
 Current fuzzing tools excel at hitting internal parsing functions, but attackers don't call `parse_header_field()` directly. They upload malicious PDFs, send crafted network packets, or submit malformed form data. There's a massive gap between what we fuzz and what attackers actually hit.
 
-### **AHEM's Paradigm Shift**
+### **SHERPA's Paradigm Shift**
 
-| Traditional Approach | AHEM Approach |
+| Traditional Approach | SHERPA Approach |
 |---------------------|---------------|
 | 🎯 **Target**: Low-level internal APIs | 🎯 **Target**: Attacker-controlled entry points |
 | ⏱️ **Speed**: Weeks of coverage-guided fuzzing | ⏱️ **Speed**: Minutes of targeted fuzzing |
@@ -334,12 +336,12 @@ We welcome contributions! This project was developed for the security research c
 - **🐛 Bug Reports**: Found an issue? Open a GitHub issue
 - **🎯 New Target Projects**: Add YAML configs for additional OSS-Fuzz projects
 - **🧠 LLM Improvements**: Enhance prompt engineering or crash analysis
-- **📊 Evaluation**: Run AHEM on new projects and share results
+- **📊 Evaluation**: Run SHERPA on new projects and share results
 
 ### Development Setup:
 ```bash
-git clone https://github.com/aixcc-restricted/ahem.git
-cd ahem/harness_generator
+git clone https://github.com/aixcc-restricted/sherpa.git
+cd sherpa/harness_generator
 pip install -r requirements.txt -r requirements-dev.txt
 python -m pytest tests/  # Run test suite
 ```
