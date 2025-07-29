@@ -347,10 +347,10 @@ python -m pytest tests/  # Run test suite
 ```
 
 ### Responsible Disclosure:
-AHEM follows industry-standard responsible disclosure practices:
+SHERPA follows industry-standard responsible disclosure practices:
 - **Coordinated timelines** with maintainers (typically 90-day disclosure window)
 - **Patch assistance** provided to development teams when requested  
-- **Public attribution** to AHEM methodology upon disclosure completion
+- **Public attribution** to SHERPA methodology upon disclosure completion
 - **CVE coordination** through appropriate channels (MITRE, project security teams)
 
 For detailed examples of our methodology and results, see the [LevelDB case study](leveldb_writeup/workflow.md).
@@ -361,13 +361,13 @@ For detailed examples of our methodology and results, see the [LevelDB case stud
 
 **License**: This project is released under the GNU General Public License v3.0 - see `LICENSE` for details.
 
-**Citation**: If you use AHEM in your research, please cite:
+**Citation**: If you use SHERPA in your research, please cite:
 ```bibtex
-@misc{ahem2024,
-  title={AHEM: Automated Harness Expansion Methodology for LLM-Driven Fuzz Testing},
+@misc{sherpa2024,
+  title={SHERPA: Security Harness Engineering for Robust Program Analysis},
   author={Kudu Dynamics},
   year={2024},
-  url={https://github.com/aixcc-restricted/ahem},
+  url={https://github.com/aixcc-restricted/sherpa},
   note={Developed as part of DARPA's AI Cyber Challenge (AIxCC)}
 }
 ```
@@ -383,7 +383,7 @@ This work was developed as part of **DARPA's AI Cyber Challenge (AIxCC)**, which
 
 *Developed by [Kudu Dynamics](https://kudodynamics.com) as part of [DARPA's AI Cyber Challenge](https://aicyberchallenge.com)*
 
-[![GitHub stars](https://img.shields.io/github/stars/aixcc-restricted/ahem?style=social)](https://github.com/aixcc-restricted/ahem/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/aixcc-restricted/sherpa?style=social)](https://github.com/aixcc-restricted/sherpa/stargazers)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![AIxCC](https://img.shields.io/badge/DARPA-AIxCC-blue.svg)](https://aicyberchallenge.com)
 
