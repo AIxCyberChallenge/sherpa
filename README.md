@@ -381,7 +381,7 @@ This work was developed as part of **DARPA's AI Cyber Challenge (AIxCC)**, which
 
 **🔒 Built for Security Researchers, by Security Researchers**
 
-*Developed by [Kudu Dynamics](https://kudodynamics.com) as part of [DARPA's AI Cyber Challenge](https://aicyberchallenge.com)*
+*Developed by [Kudu Dynamics](https://kududynamics.com) as part of [DARPA's AI Cyber Challenge](https://aicyberchallenge.com)*
 
 [![GitHub stars](https://img.shields.io/github/stars/aixcc-restricted/sherpa?style=social)](https://github.com/aixcc-restricted/sherpa/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
