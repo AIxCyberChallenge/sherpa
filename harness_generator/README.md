@@ -127,15 +127,7 @@ python scripts/summarize.py --input ./sorted/crashes > triage_summary.md
 
 ## 4. Installation & Requirements
 
-1. **Install the Codex CLI** (requires a working `go` tool-chain):
-
-   ```bash
-   git clone https://github.com/openai/openai-codex.git
-   cd openai-codex
-   make && sudo make install  # installs `codex` into /usr/local/bin
-   ```
-
-2. **Provide an API key** – either export it directly:
+1. **Provide an API key** – either export it directly:
 
    ```bash
    export OPENAI_API_KEY="sk-your-key"
@@ -149,9 +141,21 @@ python scripts/summarize.py --input ./sorted/crashes > triage_summary.md
 
    and pass the path via `--ai-key-path`.
 
-3. **System packages** – Docker, git, clang/llvm, etc. as required by
+2. **System packages** – Docker, git, clang/llvm, etc. as required by
    OSS-Fuzz’s `infra/helper.py` build process.
 
+
+### Codex CLI
+
+The repository relies on the **Codex CLI**.  `setup-env.sh` will detect its
+absence and offer to build & install it automatically (requires `go` and
+`sudo`).  If you prefer manual installation:
+
+```bash
+git clone https://github.com/openai/openai-codex.git
+cd openai-codex
+make && sudo make install  # installs `codex` into /usr/local/bin
+```
 
 ### Python environment
 
