@@ -7,13 +7,13 @@ Gather bug-report artifacts from a triage directory.
 Usage:
     ./gather_reports [<triage_dir>] [--output-dir <path>]
 
-By default the script scans ./triage for job folders named like
+By default the script scans ./triage for job folders that follow the pattern
 "<project>_<uuid>".  If a job folder (anywhere in its subtree) contains the
 three markdown files *crash_analysis.md*, *crash_info.md*, and
 *bug_report.md*, they are copied into a new directory named after the **uuid**
 under ./bug_reports.
 
-The output directory will now contain sub-directories with the very same
+The output directory will now contain sub-directories with the same
 names as the corresponding job folders found in *triage_dir* (for example
 ``apache-httpd_1234abcd``), preserving the project name instead of keeping
 only the raw UUID.
