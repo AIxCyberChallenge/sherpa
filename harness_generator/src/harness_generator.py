@@ -1130,7 +1130,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "ai_key_path",
         type=Path,
-        default="~/workspace/friday/.env",
+        default="./.env",
         help="Path to file containing your OpenAI-compatible API key",
     )
 

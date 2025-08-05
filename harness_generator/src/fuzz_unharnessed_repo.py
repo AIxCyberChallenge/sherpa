@@ -943,7 +943,7 @@ def main() -> None:
 
     parser.add_argument("--ref", help="Git ref (branch, tag, or commit) (only with --repo)")
     parser.add_argument("--workdir", type=Path, help="Existing directory to use as working tree (optional)")
-    parser.add_argument("--ai-key-path", type=Path, default="~/workspace/friday/.env", help="Path to file with OPENAI_API_KEY")
+    parser.add_argument("--ai-key-path", type=Path, default="./.env", help="Path to file with OPENAI_API_KEY")
     parser.add_argument("--sanitizer", default=DEFAULT_SANITIZER, help="Sanitizer for C/C++ (address, undefined, etc.)")
     parser.add_argument("--codex-cli", default="codex", help="Codex CLI executable")
     parser.add_argument("--codex-no-sandbox", action="store_true", help="Run Codex with --dangerously-bypass-approvals-and-sandbox and -a never (EXTREMELY DANGEROUS).")

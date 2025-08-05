@@ -211,7 +211,7 @@ def main() -> None:
     parser.add_argument(
         "--ai-key-path",
         type=Path,
-        default="~/workspace/friday/.env",
+        default="./.env",
         help="Path to .env or file containing OPENAI key.",
     )
     parser.add_argument(
