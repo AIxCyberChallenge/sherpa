@@ -30,7 +30,7 @@ from typing import List
 
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path="/home/ubuntu/workspace/friday/.env")
+load_dotenv(dotenv_path="./.env")
 
 # Re-use the Codex helper that is already part of this repository
 # Add src/ to import path then import CodexHelper
@@ -251,7 +251,7 @@ def main() -> None:
     parser.add_argument(
         "--ai-key-path",
         type=Path,
-        default=Path("~/workspace/friday/.env"),
+        default=Path("./.env"),
         help="Path to .env file holding your OPENAI-compatible API key.",
     )
     parser.add_argument(

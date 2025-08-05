@@ -6,28 +6,28 @@
 #   • Confirms that basic system tools (git, docker) are available – offering to
 #     install them via apt when missing.
 #   • Optionally installs the libxapian-dev development headers.
-#   • Optionally creates (or re-uses) a virtual-environment in ./.kudu-venv.
+#   • Optionally creates (or re-uses) a virtual-environment in ./.sherpa-venv.
 #   • Installs Python dependencies from requirements.txt.
 #
 # The script is intentionally interactive so it can be re-run safely.
 
 #────────────
-# Copyright (C) 2024 Kudu Dynamics LLC
+# Copyright (C) 2025 Kudu Dynamics LLC
 #
-# This file is part of AHEM (Automated Harness Expansion Methodology).
+# This file is part of SHERPA (Security Harness Engineering for Robust Program Analysis).
 #
-# AHEM is free software: you can redistribute it and/or modify
+# SHERPA is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 #
-# AHEM is distributed in the hope that it will be useful,
+# SHERPA is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with AHEM. If not, see <https://www.gnu.org/licenses/>.
+# along with SHERPA. If not, see <https://www.gnu.org/licenses/>.
 #
 # ────────────
 
@@ -154,7 +154,7 @@ detect_python() {
 
 PYTHON_BIN="$(detect_python)"
 
-VENV_DIR="${PROJECT_ROOT}/.kudu-venv"
+VENV_DIR="${PROJECT_ROOT}/.sherpa-venv"
 
 #------------------------------------------------------------------------------
 # Virtual-environment handling
@@ -166,7 +166,7 @@ if [[ -d "$VENV_DIR" ]]; then
     echo "Found existing virtual environment at $VENV_DIR"
     activate_venv=true
 else
-    read -rp "No virtual environment found. Create one at ./.kudu-venv? [y/N]: " _create
+    read -rp "No virtual environment found. Create one at ./.sherpa-venv? [y/N]: " _create
     case "${_create:-N}" in
         [yY]|[yY][eE][sS])
             echo "Creating virtual environment..."
@@ -182,7 +182,6 @@ fi
 # Determine pip invocation (always via python -m pip to avoid PATH issues)
 
 if $activate_venv; then
-    # shellcheck source=/dev/null
     source "$VENV_DIR/bin/activate"
 fi
 
@@ -205,5 +204,5 @@ fi
 echo && echo "Environment setup complete. Ready for harness generation! 🚀"
 
 if $activate_venv && [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
-    echo -e "\nExecute \`source ./.kudu-venv/bin/activate\` to enter the virtual environment."
+    echo -e "\nExecute \`source ./.sherpa-venv/bin/activate\` to enter the virtual environment."
 fi

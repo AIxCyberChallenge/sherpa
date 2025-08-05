@@ -47,8 +47,8 @@ except Exception:  # pragma: no cover
 # Constants
 # ────────────────────────────────────────────────────────────────────────────
 
-DEFAULT_SANITIZER = os.environ.get("KUDU_SANITIZER", "address")
-MAX_BUILD_RETRIES = int(os.environ.get("KUDU_MAX_BUILD_RETRIES", "3"))
+DEFAULT_SANITIZER = os.environ.get("SHERPA_SANITIZER", "address")
+MAX_BUILD_RETRIES = int(os.environ.get("SHERPA_MAX_BUILD_RETRIES", "3"))
 CODEX_ANALYSIS_MODEL = os.environ.get("CODEX_ANALYSIS_MODEL", "o3")
 CODEX_APPROVAL_MODE = os.environ.get("CODEX_APPROVAL_MODE", "full-auto")
 
@@ -724,7 +724,7 @@ class NonOssFuzzHarnessGenerator:
     # ────────────────────────────────────────────────────────────────────
 
     def _clone_repo(self, spec: RepoSpec) -> Path:
-        root = spec.workdir or Path(tempfile.mkdtemp(prefix="kudu-fuzz-"))
+        root = spec.workdir or Path(tempfile.mkdtemp(prefix="sherpa-fuzz-"))
         root = root.resolve()
         if root.exists() and any(root.iterdir()):
             # If provided, allow using an existing working folder (e.g., dev)
