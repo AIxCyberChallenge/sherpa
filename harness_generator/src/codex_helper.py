@@ -250,7 +250,6 @@ class CodexHelper:
                     "-c disable_response_storage=true",
                     "--full-auto" if self.approval_mode == "full-auto" else "-c approval_policy="+self.approval_mode,
                     "-c sandbox_mode="+self.sandbox_mode if self.sandbox_mode else "",
-                    "--full-stdout",
                     prompt,
                 ]
 
