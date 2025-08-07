@@ -197,8 +197,8 @@ class NonOssFuzzHarnessGenerator:
             codex_cli=self.codex_cli,
             codex_model=CODEX_ANALYSIS_MODEL,
             approval_mode=CODEX_APPROVAL_MODE,
-            dangerous_bypass=codex_dangerous,
-            sandbox_mode=codex_sandbox_mode,
+            #dangerous_bypass=codex_dangerous,
+            #sandbox_mode=codex_sandbox_mode,
         )
 
         self.fuzz_dir = self.repo_root / FUZZ_DIR
@@ -640,6 +640,7 @@ class NonOssFuzzHarnessGenerator:
         # `true_positive_justification.md`.
 
         justification_path = self.repo_root / "true_positive_justification.md"
+        analysis_path = self.repo_root / "crash_analysis.md"
         if not (analysis_path.exists() and re.search(r"HARNESS ERROR", analysis_path.read_text(encoding="utf-8", errors="ignore"), re.IGNORECASE)):
             justification_prompt = textwrap.dedent(
                 """
@@ -704,7 +705,6 @@ class NonOssFuzzHarnessGenerator:
         # aside so downstream automation can skip it.
         # ────────────────────────────────────────────────────────────────
 
-        analysis_path = self.repo_root / "crash_analysis.md"
         if analysis_path.exists():
             text = analysis_path.read_text(encoding="utf-8", errors="ignore")
             if re.search(r"HARNESS ERROR", text, re.IGNORECASE):

@@ -231,13 +231,12 @@ class CodexHelper:
 
                 cmd = [
                     self.codex_cli,
+                    "exec",
                     "-m",
                     self.codex_model,
-                    "-a",
-                    self.approval_mode,
-                    "--reasoning",
-                    "high",
-                    "--disable-response-storage",
+                    "-c model_reasoning_effort=high",
+                    "-c disable_response_storage=true",
+                    "--full-auto" if self.approval_mode == "full-auto" else "-c approval_policy="+self.approval_mode,
                     "--full-stdout",
                     prompt,
                 ]
@@ -333,7 +332,7 @@ class CodexHelper:
             # Refresh repo to ensure it sees new changes.
             self.repo.git.add(A=True)
 
-            if self.repo.git.diff():
+            if self.repo.git.diff('HEAD'):
                 LOGGER.info("[CodexHelper] diff produced — success")
                 return "".join(captured_chunks)
 
