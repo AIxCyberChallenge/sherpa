@@ -69,8 +69,8 @@ cd sherpa
 cd harness_generator
 pip install -r requirements.txt
 
-# Generate harnesses for a target project
-python batch_generate.py --project leveldb --max-harnesses 5
+# Generate harnesses for a target project (leveldb)
+python batch_generate.py --targets yamls/leveldb.yaml
 ```
 
 ## 🏗️ How It Works
@@ -320,10 +320,8 @@ Projects are configured via YAML files in `harness_generator/yamls/`:
 ### Batch Processing
 ```bash
 # Generate harnesses for multiple projects
-python batch_generate.py --config yamls/c-projects.yaml --parallel 4
-
-# Custom target selection
-python batch_generate.py --project myproject --entry-points "file_parser,stream_decoder"
+cd harness_generator
+python batch_generate.py --targets yamls/c-projects.yaml --threads 4
 ```
 
 ---
@@ -342,8 +340,7 @@ We welcome contributions! This project was developed for the security research c
 ```bash
 git clone https://github.com/aixcc-restricted/sherpa.git
 cd sherpa/harness_generator
-pip install -r requirements.txt -r requirements-dev.txt
-python -m pytest tests/  # Run test suite
+pip install -r requirements.txt
 ```
 
 ### Responsible Disclosure:
@@ -356,6 +353,20 @@ SHERPA follows industry-standard responsible disclosure practices:
 For detailed examples of our methodology and results, see the [LevelDB case study](leveldb_writeup/workflow.md).
 
 ---
+
+### Unharnessed Fuzzing 
+
+This project also includes a utility to generate OSS-Fuzz compliant fuzzing harnesses for projects
+that are not currently supported by OSS-FUZZ
+
+#### Fuzz a single repository
+```
+cd harness_generator/src
+python fuzz_unharnessed_repo.py --repo <git-url>
+
+# for example
+python fuzz_unharnessed_repo.py --repo https://github.com/syoyo/tinyexr.git
+```
 
 ## 📜 License & Citation
 
