@@ -122,6 +122,8 @@ class CodexHelper:
         codex_cli: str = "codex",
         codex_model: str = "o3",
         approval_mode: str = "full-auto",
+        dangerous_bypass: bool = False,
+        sandbox_mode: str | None = None,
     ) -> None:
 
         self.repo_path = Path(repo_path).expanduser().resolve()
@@ -132,6 +134,16 @@ class CodexHelper:
         self.codex_cli = str(codex_cli)
         self.codex_model = codex_model
         self.approval_mode = approval_mode
+
+        if sandbox_mode:
+            self.sandbox_mode = sandbox_mode
+        else:
+            self.sandbox_mode = None
+        
+        if dangerous_bypass:
+            self.approval_mode = "never"
+            self.sandbox_mode = "danger-full-access"
+        
 
         # Work on an isolated copy when requested so Codex can freely modify.
         if copy_repo:
@@ -237,6 +249,7 @@ class CodexHelper:
                     "-c model_reasoning_effort=high",
                     "-c disable_response_storage=true",
                     "--full-auto" if self.approval_mode == "full-auto" else "-c approval_policy="+self.approval_mode,
+                    "-c sandbox_mode="+self.sandbox_mode if self.sandbox_mode else "",
                     "--full-stdout",
                     prompt,
                 ]

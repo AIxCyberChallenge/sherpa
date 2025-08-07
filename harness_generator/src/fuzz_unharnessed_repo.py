@@ -197,8 +197,8 @@ class NonOssFuzzHarnessGenerator:
             codex_cli=self.codex_cli,
             codex_model=CODEX_ANALYSIS_MODEL,
             approval_mode=CODEX_APPROVAL_MODE,
-            #dangerous_bypass=codex_dangerous,
-            #sandbox_mode=codex_sandbox_mode,
+            dangerous_bypass=codex_dangerous,
+            sandbox_mode=codex_sandbox_mode,
         )
 
         self.fuzz_dir = self.repo_root / FUZZ_DIR
