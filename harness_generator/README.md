@@ -152,9 +152,7 @@ absence and offer to build & install it automatically (requires `go` and
 `sudo`).  If you prefer manual installation:
 
 ```bash
-git clone https://github.com/openai/openai-codex.git
-cd openai-codex
-make && sudo make install  # installs `codex` into /usr/local/bin
+npm install -g @openai/codex
 ```
 
 ### Python environment
