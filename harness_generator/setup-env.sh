@@ -81,58 +81,11 @@ ensure_tool git git
 ensure_tool docker docker.io
 ensure_tool "" libxapian-dev
 
-#------------------------------------------------------------------------------
-# Optional: Codex CLI installation
-#------------------------------------------------------------------------------
-
-# The repository relies on the "codex" command-line tool.  It is **not**
-# available via PyPI – the official way to obtain it is to build the Go-based
-# CLI from source and install the resulting binary into your $PATH.  Provide a
-# helper here so users can bootstrap everything in one go.
-
-# install_codex <install-dir>
-#   Build and install the Codex CLI into /usr/local/bin.  <install-dir> is a
-#   writable directory that will be removed afterwards.
-
-install_codex() {
-    local _tmpdir="$1"
-
-    echo "Cloning Codex CLI …"
-    git clone --depth 1 https://github.com/openai/openai-codex.git "$_tmpdir/openai-codex"
-
-    echo "Building Codex CLI (this may take a minute) …"
-    pushd "$_tmpdir/openai-codex" >/dev/null
-    make
-    echo "Installing Codex CLI (requires sudo) …"
-    sudo make install
-    popd >/dev/null
-}
-
-# Detect Codex – offer to install when missing.
+# The repository relies on the "codex" command-line tool.
+# Detect Codex – offer instructions for installing when missing.
 if ! command -v codex >/dev/null 2>&1; then
     echo "Codex CLI not detected in PATH. It is required for harness generation."
-    read -rp "Install Codex CLI now? [y/N]: " _install_codex
-    case "${_install_codex:-N}" in
-        [yY]|[yY][eE][sS])
-            # Ensure Go tool-chain is present before building Codex.
-            ensure_tool go golang-go
-
-            # Create a temporary workspace under /tmp.
-            _workdir="$(mktemp -d -t codex-install-XXXXXX)"
-            trap 'rm -rf "$_workdir"' EXIT
-
-            install_codex "$_workdir"
-
-            if command -v codex >/dev/null 2>&1; then
-                echo "Codex CLI successfully installed."
-            else
-                echo "[!] Codex install appeared to succeed but 'codex' still not found in PATH." >&2
-            fi
-            ;;
-        *)
-            echo "Codex CLI will not be installed – certain scripts may fail without it." >&2
-            ;;
-    esac
+    echo "Follow the instructions in the Codex CLI repository for installation: https://github.com/openai/codex"
 fi
 
 # libxapian-dev is handled by ensure_tool above.
