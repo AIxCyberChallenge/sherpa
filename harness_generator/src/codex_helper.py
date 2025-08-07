@@ -123,7 +123,7 @@ class CodexHelper:
         if sandbox_mode:
             self.sandbox_mode = sandbox_mode
         else:
-            self.sandbox_mode = None
+            self.sandbox_mode = "workspace-write"
         
         if dangerous_bypass:
             self.approval_mode = "never"
@@ -233,8 +233,8 @@ class CodexHelper:
                     self.codex_model,
                     "-c model_reasoning_effort=high",
                     "-c disable_response_storage=true",
+                    "-c sandbox_mode="+self.sandbox_mode,
                     "--full-auto" if self.approval_mode == "full-auto" else "-c approval_policy="+self.approval_mode,
-                    "-c sandbox_mode="+self.sandbox_mode if self.sandbox_mode else "",
                     prompt,
                 ]
 
