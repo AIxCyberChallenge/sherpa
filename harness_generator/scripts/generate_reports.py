@@ -108,7 +108,7 @@ REPORT_TEMPLATE = textwrap.dedent(
     | YYYY-MM-DD | Vulnerability discovered | (use the date when crash_info.md was created)
 
     ## 7 Credits
-    _Reported by Veronica (<veronica@kududyn.com>)._
+    _Reported by SHERPA_
 
     ## 8 References
     * ISO/IEC 29147 section 5.4 (Disclosure contents)  

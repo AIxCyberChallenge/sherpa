@@ -23,15 +23,6 @@
 """
 codex_helper.py
 ────────────────
-Standalone, stripped-down port of *veronica.crs.codex.codex_patcher* that
-keeps exactly **one** public method: `run_codex_command()`.
-
-The logic is copied almost verbatim so that existing workflows continue to
-behave identically, but all dependencies on the proprietary *veronica*
-package were removed.
-
-Key features preserved:
-
 • Runs the Codex CLI inside a pseudo-terminal so coloured output streams live
   to stdout while still being captured for later inspection.
 • Watches for the sentinel file `./done` that Codex is instructed to write
@@ -43,12 +34,6 @@ Key features preserved:
   (SIGINT→SIGTERM→SIGKILL) shutdown sequence.
 • Returns *None* if Codex made no edits; otherwise returns full captured
   stdout so callers can inspect or log the conversation.
-
-Only minor changes were made:
-
-• Replaced proprietary loggers with the standard *logging* module.
-• Added a lightweight `_ensure_git_repo()` helper (replicates behaviour of
-  the original utility from veronica.core.utils).
 • Optional *ai_key_path* can point to a file containing the OpenAI key; the
   helper sets the OPENAI_API_KEY environment variable if it was not yet
   defined.
@@ -167,7 +152,7 @@ class CodexHelper:
         LOGGER.debug("CodexHelper working directory: %s", self.working_dir)
 
     # ------------------------------------------------------------------
-    # Public API – copied from the original veronica implementation
+    # Public API
     # ------------------------------------------------------------------
 
     def run_codex_command(
