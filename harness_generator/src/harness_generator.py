@@ -1,4 +1,25 @@
 #!/usr/bin/env python3
+
+#────────────
+# Copyright (C) 2025 Kudu Dynamics LLC
+#
+# This file is part of SHERPA (Security Harness Engineering for Robust Program Analysis).
+#
+# SHERPA is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# SHERPA is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with SHERPA. If not, see <https://www.gnu.org/licenses/>.
+#
+# ────────────
+
 """
 harness_generator.py
 ────────────────────
@@ -136,7 +157,7 @@ class HarnessGenerator:
     ) -> None:
         """Run the full workflow end-to-end."""
 
-        # 0. Baseline build (with automatic Codex-assisted fixes)
+        # 1. Baseline build (with automatic Codex-assisted fixes)
         print("[*] Building docker image and fuzzers...")
         self._build_with_retries(clean=True, max_iterations=1)
 
@@ -147,24 +168,24 @@ class HarnessGenerator:
         if run_smoke:
             self._run_any_fuzzer_once()
 
-        # 1. Extract any archives
+        # 2. Extract any archives
         print("[*] Extracting any project archives...")
         self._extract_archives()
 
-        # 2. Ask Codex to add a harness
+        # 3. Ask Codex to add a harness
         print("[*] Running Codex to generate a new harness...")
         self._invoke_codex_for_harness()
 
-        # 3. Re-pack archives (Codex may have edited files inside them)
+        # 4. Re-pack archives (Codex may have edited files inside them)
         print("[*] Repackaging any project archives...")
         self._repack_archives()
 
-        # 4. Rebuild after harness has been added (again with retries)
+        # 5. Rebuild after harness has been added (again with retries)
         if build:
             print("[*] Attempting image/fuzzer rebuild...")
             self._build_with_retries(clean=False, max_iterations=max_iterations)
 
-        # 5. Detect which fuzzers are new and run them
+        # 6. Detect which fuzzers are new and run them
         final_fuzzers = self._list_fuzzer_binaries()
         new_fuzzers = sorted(final_fuzzers - baseline_fuzzers)
 
@@ -1130,7 +1151,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "ai_key_path",
         type=Path,
-        default="~/workspace/friday/.env",
+        default="./.env",
         help="Path to file containing your OpenAI-compatible API key",
     )
 

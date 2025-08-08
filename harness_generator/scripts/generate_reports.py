@@ -1,4 +1,25 @@
 #!/usr/bin/env python3
+
+#────────────
+# Copyright (C) 2025 Kudu Dynamics LLC
+#
+# This file is part of SHERPA (Security Harness Engineering for Robust Program Analysis).
+#
+# SHERPA is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# SHERPA is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with SHERPA. If not, see <https://www.gnu.org/licenses/>.
+#
+# ────────────
+
 """
 generate_reports.py
 ────────────
@@ -30,7 +51,7 @@ from typing import List
 
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path="/home/ubuntu/workspace/friday/.env")
+load_dotenv(dotenv_path="./.env")
 
 # Re-use the Codex helper that is already part of this repository
 # Add src/ to import path then import CodexHelper
@@ -87,7 +108,7 @@ REPORT_TEMPLATE = textwrap.dedent(
     | YYYY-MM-DD | Vulnerability discovered | (use the date when crash_info.md was created)
 
     ## 7 Credits
-    _Reported by Veronica (<veronica@kududyn.com>)._
+    _Reported by SHERPA_
 
     ## 8 References
     * ISO/IEC 29147 section 5.4 (Disclosure contents)  
@@ -251,7 +272,7 @@ def main() -> None:
     parser.add_argument(
         "--ai-key-path",
         type=Path,
-        default=Path("~/workspace/friday/.env"),
+        default=Path("./.env"),
         help="Path to .env file holding your OPENAI-compatible API key.",
     )
     parser.add_argument(

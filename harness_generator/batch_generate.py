@@ -1,4 +1,25 @@
 #!/usr/bin/env python3
+
+#────────────
+# Copyright (C) 2025 Kudu Dynamics LLC
+#
+# This file is part of SHERPA (Security Harness Engineering for Robust Program Analysis).
+#
+# SHERPA is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# SHERPA is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with SHERPA. If not, see <https://www.gnu.org/licenses/>.
+#
+# ────────────
+
 """
 batch_generate.py
 ─────────────────
@@ -211,7 +232,7 @@ def main() -> None:
     parser.add_argument(
         "--ai-key-path",
         type=Path,
-        default="~/workspace/friday/.env",
+        default="./.env",
         help="Path to .env or file containing OPENAI key.",
     )
     parser.add_argument(

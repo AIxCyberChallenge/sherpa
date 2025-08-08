@@ -1,4 +1,25 @@
 #!/usr/bin/env python3
+
+#────────────
+# Copyright (C) 2025 Kudu Dynamics LLC
+#
+# This file is part of SHERPA (Security Harness Engineering for Robust Program Analysis).
+#
+# SHERPA is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# SHERPA is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with SHERPA. If not, see <https://www.gnu.org/licenses/>.
+#
+# ────────────
+
 """
 fuzz_unharnessed_repo.py (non-OSS-Fuzz, local workflow)
 ────────────────────
@@ -47,8 +68,8 @@ except Exception:  # pragma: no cover
 # Constants
 # ────────────────────────────────────────────────────────────────────────────
 
-DEFAULT_SANITIZER = os.environ.get("KUDU_SANITIZER", "address")
-MAX_BUILD_RETRIES = int(os.environ.get("KUDU_MAX_BUILD_RETRIES", "3"))
+DEFAULT_SANITIZER = os.environ.get("SHERPA_SANITIZER", "address")
+MAX_BUILD_RETRIES = int(os.environ.get("SHERPA_MAX_BUILD_RETRIES", "3"))
 CODEX_ANALYSIS_MODEL = os.environ.get("CODEX_ANALYSIS_MODEL", "o3")
 CODEX_APPROVAL_MODE = os.environ.get("CODEX_APPROVAL_MODE", "full-auto")
 
@@ -619,6 +640,7 @@ class NonOssFuzzHarnessGenerator:
         # `true_positive_justification.md`.
 
         justification_path = self.repo_root / "true_positive_justification.md"
+        analysis_path = self.repo_root / "crash_analysis.md"
         if not (analysis_path.exists() and re.search(r"HARNESS ERROR", analysis_path.read_text(encoding="utf-8", errors="ignore"), re.IGNORECASE)):
             justification_prompt = textwrap.dedent(
                 """
@@ -683,7 +705,6 @@ class NonOssFuzzHarnessGenerator:
         # aside so downstream automation can skip it.
         # ────────────────────────────────────────────────────────────────
 
-        analysis_path = self.repo_root / "crash_analysis.md"
         if analysis_path.exists():
             text = analysis_path.read_text(encoding="utf-8", errors="ignore")
             if re.search(r"HARNESS ERROR", text, re.IGNORECASE):
@@ -724,7 +745,7 @@ class NonOssFuzzHarnessGenerator:
     # ────────────────────────────────────────────────────────────────────
 
     def _clone_repo(self, spec: RepoSpec) -> Path:
-        root = spec.workdir or Path(tempfile.mkdtemp(prefix="kudu-fuzz-"))
+        root = spec.workdir or Path(tempfile.mkdtemp(prefix="sherpa-fuzz-"))
         root = root.resolve()
         if root.exists() and any(root.iterdir()):
             # If provided, allow using an existing working folder (e.g., dev)
@@ -943,7 +964,7 @@ def main() -> None:
 
     parser.add_argument("--ref", help="Git ref (branch, tag, or commit) (only with --repo)")
     parser.add_argument("--workdir", type=Path, help="Existing directory to use as working tree (optional)")
-    parser.add_argument("--ai-key-path", type=Path, default="~/workspace/friday/.env", help="Path to file with OPENAI_API_KEY")
+    parser.add_argument("--ai-key-path", type=Path, default="./.env", help="Path to file with OPENAI_API_KEY")
     parser.add_argument("--sanitizer", default=DEFAULT_SANITIZER, help="Sanitizer for C/C++ (address, undefined, etc.)")
     parser.add_argument("--codex-cli", default="codex", help="Codex CLI executable")
     parser.add_argument("--codex-no-sandbox", action="store_true", help="Run Codex with --dangerously-bypass-approvals-and-sandbox and -a never (EXTREMELY DANGEROUS).")

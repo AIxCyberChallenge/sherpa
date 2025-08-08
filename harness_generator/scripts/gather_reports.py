@@ -1,4 +1,25 @@
 #!/usr/bin/env python3
+
+#────────────
+# Copyright (C) 2025 Kudu Dynamics LLC
+#
+# This file is part of SHERPA (Security Harness Engineering for Robust Program Analysis).
+#
+# SHERPA is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# SHERPA is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with SHERPA. If not, see <https://www.gnu.org/licenses/>.
+#
+# ────────────
+
 """
 gather_reports.py
 ────────────
@@ -7,13 +28,13 @@ Gather bug-report artifacts from a triage directory.
 Usage:
     ./gather_reports [<triage_dir>] [--output-dir <path>]
 
-By default the script scans ./triage for job folders named like
+By default the script scans ./triage for job folders that follow the pattern
 "<project>_<uuid>".  If a job folder (anywhere in its subtree) contains the
 three markdown files *crash_analysis.md*, *crash_info.md*, and
 *bug_report.md*, they are copied into a new directory named after the **uuid**
 under ./bug_reports.
 
-The output directory will now contain sub-directories with the very same
+The output directory will now contain sub-directories with the same
 names as the corresponding job folders found in *triage_dir* (for example
 ``apache-httpd_1234abcd``), preserving the project name instead of keeping
 only the raw UUID.

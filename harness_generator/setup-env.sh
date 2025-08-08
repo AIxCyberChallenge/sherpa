@@ -6,28 +6,28 @@
 #   • Confirms that basic system tools (git, docker) are available – offering to
 #     install them via apt when missing.
 #   • Optionally installs the libxapian-dev development headers.
-#   • Optionally creates (or re-uses) a virtual-environment in ./.kudu-venv.
+#   • Optionally creates (or re-uses) a virtual-environment in ./.sherpa-venv.
 #   • Installs Python dependencies from requirements.txt.
 #
 # The script is intentionally interactive so it can be re-run safely.
 
 #────────────
-# Copyright (C) 2024 Kudu Dynamics LLC
+# Copyright (C) 2025 Kudu Dynamics LLC
 #
-# This file is part of AHEM (Automated Harness Expansion Methodology).
+# This file is part of SHERPA (Security Harness Engineering for Robust Program Analysis).
 #
-# AHEM is free software: you can redistribute it and/or modify
+# SHERPA is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 #
-# AHEM is distributed in the hope that it will be useful,
+# SHERPA is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with AHEM. If not, see <https://www.gnu.org/licenses/>.
+# along with SHERPA. If not, see <https://www.gnu.org/licenses/>.
 #
 # ────────────
 
@@ -81,58 +81,11 @@ ensure_tool git git
 ensure_tool docker docker.io
 ensure_tool "" libxapian-dev
 
-#------------------------------------------------------------------------------
-# Optional: Codex CLI installation
-#------------------------------------------------------------------------------
-
-# The repository relies on the "codex" command-line tool.  It is **not**
-# available via PyPI – the official way to obtain it is to build the Go-based
-# CLI from source and install the resulting binary into your $PATH.  Provide a
-# helper here so users can bootstrap everything in one go.
-
-# install_codex <install-dir>
-#   Build and install the Codex CLI into /usr/local/bin.  <install-dir> is a
-#   writable directory that will be removed afterwards.
-
-install_codex() {
-    local _tmpdir="$1"
-
-    echo "Cloning Codex CLI …"
-    git clone --depth 1 https://github.com/openai/openai-codex.git "$_tmpdir/openai-codex"
-
-    echo "Building Codex CLI (this may take a minute) …"
-    pushd "$_tmpdir/openai-codex" >/dev/null
-    make
-    echo "Installing Codex CLI (requires sudo) …"
-    sudo make install
-    popd >/dev/null
-}
-
-# Detect Codex – offer to install when missing.
+# The repository relies on the "codex" command-line tool.
+# Detect Codex – offer instructions for installing when missing.
 if ! command -v codex >/dev/null 2>&1; then
     echo "Codex CLI not detected in PATH. It is required for harness generation."
-    read -rp "Install Codex CLI now? [y/N]: " _install_codex
-    case "${_install_codex:-N}" in
-        [yY]|[yY][eE][sS])
-            # Ensure Go tool-chain is present before building Codex.
-            ensure_tool go golang-go
-
-            # Create a temporary workspace under /tmp.
-            _workdir="$(mktemp -d -t codex-install-XXXXXX)"
-            trap 'rm -rf "$_workdir"' EXIT
-
-            install_codex "$_workdir"
-
-            if command -v codex >/dev/null 2>&1; then
-                echo "Codex CLI successfully installed."
-            else
-                echo "[!] Codex install appeared to succeed but 'codex' still not found in PATH." >&2
-            fi
-            ;;
-        *)
-            echo "Codex CLI will not be installed – certain scripts may fail without it." >&2
-            ;;
-    esac
+    echo "Follow the instructions in the Codex CLI repository for installation: https://github.com/openai/codex"
 fi
 
 # libxapian-dev is handled by ensure_tool above.
@@ -154,7 +107,7 @@ detect_python() {
 
 PYTHON_BIN="$(detect_python)"
 
-VENV_DIR="${PROJECT_ROOT}/.kudu-venv"
+VENV_DIR="${PROJECT_ROOT}/.sherpa-venv"
 
 #------------------------------------------------------------------------------
 # Virtual-environment handling
@@ -166,7 +119,7 @@ if [[ -d "$VENV_DIR" ]]; then
     echo "Found existing virtual environment at $VENV_DIR"
     activate_venv=true
 else
-    read -rp "No virtual environment found. Create one at ./.kudu-venv? [y/N]: " _create
+    read -rp "No virtual environment found. Create one at ./.sherpa-venv? [y/N]: " _create
     case "${_create:-N}" in
         [yY]|[yY][eE][sS])
             echo "Creating virtual environment..."
@@ -182,7 +135,6 @@ fi
 # Determine pip invocation (always via python -m pip to avoid PATH issues)
 
 if $activate_venv; then
-    # shellcheck source=/dev/null
     source "$VENV_DIR/bin/activate"
 fi
 
@@ -205,5 +157,5 @@ fi
 echo && echo "Environment setup complete. Ready for harness generation! 🚀"
 
 if $activate_venv && [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
-    echo -e "\nExecute \`source ./.kudu-venv/bin/activate\` to enter the virtual environment."
+    echo -e "\nExecute \`source ./.sherpa-venv/bin/activate\` to enter the virtual environment."
 fi

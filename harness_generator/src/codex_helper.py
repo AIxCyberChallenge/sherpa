@@ -1,16 +1,28 @@
 #!/usr/bin/env python3
+
+#────────────
+# Copyright (C) 2025 Kudu Dynamics LLC
+#
+# This file is part of SHERPA (Security Harness Engineering for Robust Program Analysis).
+#
+# SHERPA is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# SHERPA is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with SHERPA. If not, see <https://www.gnu.org/licenses/>.
+#
+# ────────────
+
 """
 codex_helper.py
 ────────────────
-Standalone, stripped-down port of *veronica.crs.codex.codex_patcher* that
-keeps exactly **one** public method: `run_codex_command()`.
-
-The logic is copied almost verbatim so that existing workflows continue to
-behave identically, but all dependencies on the proprietary *veronica*
-package were removed.
-
-Key features preserved:
-
 • Runs the Codex CLI inside a pseudo-terminal so coloured output streams live
   to stdout while still being captured for later inspection.
 • Watches for the sentinel file `./done` that Codex is instructed to write
@@ -22,12 +34,6 @@ Key features preserved:
   (SIGINT→SIGTERM→SIGKILL) shutdown sequence.
 • Returns *None* if Codex made no edits; otherwise returns full captured
   stdout so callers can inspect or log the conversation.
-
-Only minor changes were made:
-
-• Replaced proprietary loggers with the standard *logging* module.
-• Added a lightweight `_ensure_git_repo()` helper (replicates behaviour of
-  the original utility from veronica.core.utils).
 • Optional *ai_key_path* can point to a file containing the OpenAI key; the
   helper sets the OPENAI_API_KEY environment variable if it was not yet
   defined.
@@ -101,6 +107,8 @@ class CodexHelper:
         codex_cli: str = "codex",
         codex_model: str = "o3",
         approval_mode: str = "full-auto",
+        dangerous_bypass: bool = False,
+        sandbox_mode: str | None = None,
     ) -> None:
 
         self.repo_path = Path(repo_path).expanduser().resolve()
@@ -111,6 +119,16 @@ class CodexHelper:
         self.codex_cli = str(codex_cli)
         self.codex_model = codex_model
         self.approval_mode = approval_mode
+
+        if sandbox_mode:
+            self.sandbox_mode = sandbox_mode
+        else:
+            self.sandbox_mode = "workspace-write"
+        
+        if dangerous_bypass:
+            self.approval_mode = "never"
+            self.sandbox_mode = "danger-full-access"
+        
 
         # Work on an isolated copy when requested so Codex can freely modify.
         if copy_repo:
@@ -134,7 +152,7 @@ class CodexHelper:
         LOGGER.debug("CodexHelper working directory: %s", self.working_dir)
 
     # ------------------------------------------------------------------
-    # Public API – copied from the original veronica implementation
+    # Public API
     # ------------------------------------------------------------------
 
     def run_codex_command(
@@ -210,14 +228,13 @@ class CodexHelper:
 
                 cmd = [
                     self.codex_cli,
+                    "exec",
                     "-m",
                     self.codex_model,
-                    "-a",
-                    self.approval_mode,
-                    "--reasoning",
-                    "high",
-                    "--disable-response-storage",
-                    "--full-stdout",
+                    "-c model_reasoning_effort=high",
+                    "-c disable_response_storage=true",
+                    "-c sandbox_mode="+self.sandbox_mode,
+                    "--full-auto" if self.approval_mode == "full-auto" else "-c approval_policy="+self.approval_mode,
                     prompt,
                 ]
 
@@ -312,7 +329,7 @@ class CodexHelper:
             # Refresh repo to ensure it sees new changes.
             self.repo.git.add(A=True)
 
-            if self.repo.git.diff():
+            if self.repo.git.diff('HEAD'):
                 LOGGER.info("[CodexHelper] diff produced — success")
                 return "".join(captured_chunks)
 
