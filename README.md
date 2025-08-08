@@ -69,6 +69,9 @@ cd sherpa
 cd harness_generator
 pip install -r requirements.txt
 
+# Finish environment setup
+bash setup-env.sh
+
 # Generate harnesses for a target project (leveldb)
 python batch_generate.py --targets yamls/leveldb.yaml
 ```
@@ -341,6 +344,7 @@ We welcome contributions! This project was developed for the security research c
 git clone https://github.com/AIxCyberChallenge/sherpa.git
 cd sherpa/harness_generator
 pip install -r requirements.txt
+bash setup-env.sh
 ```
 
 ### Responsible Disclosure:
