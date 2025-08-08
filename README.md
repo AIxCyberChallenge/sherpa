@@ -370,7 +370,7 @@ python fuzz_unharnessed_repo.py --repo https://github.com/syoyo/tinyexr.git
 
 ## 📜 License & Citation
 
-**License**: This project is released under the GNU General Public License v3.0 - see `LICENSE` for details.
+**License**: This project is released under the MIT License - see `LICENSE` for details.
 
 **Citation**: If you use SHERPA in your research, please cite:
 ```bibtex
