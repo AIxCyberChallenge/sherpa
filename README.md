@@ -62,7 +62,7 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/aixcc-restricted/sherpa.git
+git clone https://github.com/AIxCyberChallenge/sherpa.git
 cd sherpa
 
 # Install dependencies
@@ -338,7 +338,7 @@ We welcome contributions! This project was developed for the security research c
 
 ### Development Setup:
 ```bash
-git clone https://github.com/aixcc-restricted/sherpa.git
+git clone https://github.com/AIxCyberChallenge/sherpa.git
 cd sherpa/harness_generator
 pip install -r requirements.txt
 ```
@@ -377,8 +377,8 @@ python fuzz_unharnessed_repo.py --repo https://github.com/syoyo/tinyexr.git
 @misc{sherpa2024,
   title={SHERPA: Security Harness Engineering for Robust Program Analysis},
   author={Kudu Dynamics},
-  year={2024},
-  url={https://github.com/aixcc-restricted/sherpa},
+  year={2025},
+  url={https://github.com/AIxCyberChallenge/sherpa.git},
   note={Developed as part of DARPA's AI Cyber Challenge (AIxCC)}
 }
 ```
@@ -394,7 +394,7 @@ This work was developed as part of **DARPA's AI Cyber Challenge (AIxCC)**, which
 
 *Developed by [Kudu Dynamics](https://kududyn.com) as part of [DARPA's AI Cyber Challenge](https://aicyberchallenge.com)*
 
-[![GitHub stars](https://img.shields.io/github/stars/aixcc-restricted/sherpa?style=social)](https://github.com/aixcc-restricted/sherpa/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/aixcyberchallenge/sherpa?style=social)](https://github.com/AIxCyberChallenge/sherpa/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![AIxCC](https://img.shields.io/badge/DARPA-AIxCC-blue.svg)](https://aicyberchallenge.com)
 
